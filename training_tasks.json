@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "task_0001",
+    "description": "我在北京市朝阳区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0002",
+    "description": "我在北京市朝阳区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0003",
+    "description": "我在北京市海淀区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0004",
+    "description": "我在北京市海淀区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0005",
+    "description": "我在北京市海淀区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0006",
+    "description": "我在北京市海淀区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0007",
+    "description": "我在北京市朝阳区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 434.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "paid",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0008",
+    "description": "我在北京市朝阳区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 434.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "paid",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0009",
+    "description": "我在北京市海淀区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 434.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "paid",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  },
+  {
+    "id": "task_0010",
+    "description": "我在北京市海淀区，想点一份川菜外卖。\n请帮我搜索附近的川菜餐厅，看看菜单，然后帮我下单并完成支付。\n我想吃宫保鸡丁和麻婆豆腐。",
+    "initial_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {},
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "expected_state": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "name": "张三",
+          "phone": "13800138000",
+          "address": "北京市朝阳区xxx街道",
+          "balance": 500.0
+        }
+      },
+      "restaurants": {
+        "R001": {
+          "id": "R001",
+          "name": "川味小馆",
+          "cuisine": "川菜",
+          "rating": 4.5,
+          "location": "北京市朝阳区",
+          "min_order": 20.0
+        },
+        "R002": {
+          "id": "R002",
+          "name": "江南人家",
+          "cuisine": "江浙菜",
+          "rating": 4.8,
+          "location": "北京市朝阳区",
+          "min_order": 30.0
+        }
+      },
+      "dishes": {
+        "D001": {
+          "id": "D001",
+          "restaurant_id": "R001",
+          "name": "宫保鸡丁",
+          "price": 38.0,
+          "calories": 450
+        },
+        "D002": {
+          "id": "D002",
+          "restaurant_id": "R001",
+          "name": "麻婆豆腐",
+          "price": 28.0,
+          "calories": 320
+        },
+        "D003": {
+          "id": "D003",
+          "restaurant_id": "R001",
+          "name": "水煮鱼",
+          "price": 68.0,
+          "calories": 580
+        },
+        "D004": {
+          "id": "D004",
+          "restaurant_id": "R002",
+          "name": "东坡肉",
+          "price": 58.0,
+          "calories": 620
+        },
+        "D005": {
+          "id": "D005",
+          "restaurant_id": "R002",
+          "name": "西湖醋鱼",
+          "price": 88.0,
+          "calories": 380
+        }
+      },
+      "orders": {
+        "ORDER_0001": {
+          "id": "ORDER_0001",
+          "user_id": "U001",
+          "restaurant_id": "R001",
+          "items": [
+            "D001",
+            "D002"
+          ],
+          "total": 66.0,
+          "status": "pending",
+          "delivery_address": "北京市朝阳区xxx街道",
+          "note": null
+        }
+      },
+      "time": "2025-03-26 12:00:00",
+      "current_user_id": "U001"
+    },
+    "tools": [
+      "search_restaurants",
+      "get_restaurant_menu",
+      "get_dish_details",
+      "create_order",
+      "pay_order",
+      "cancel_order",
+      "get_order_status",
+      "calculate_delivery_fee"
+    ]
+  }
+]
